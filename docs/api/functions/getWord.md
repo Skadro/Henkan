@@ -8,7 +8,7 @@
 
 > **getWord**(`searchedWord`, `dict?`, `kanjiDic?`, `examples?`, `definitions?`, `noteTypeName?`, `deckPath?`): [`Word`](../interfaces/Word.md) \| `undefined`
 
-Defined in: [utils.ts:2263](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L2263)
+Defined in: [utils.ts:2328](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L2328)
 
 Transforms a converted `JMdict` entry into a more readable format, by providing either its JMdict entry ID or the [DictWord](../interfaces/DictWord.md) object directly.
 
@@ -18,13 +18,13 @@ Transforms a converted `JMdict` entry into a more readable format, by providing 
 
 `` `${number}` `` \| [`DictWord`](../interfaces/DictWord.md)
 
-The ID of the `JMdict` entry (requires [dict](#getword)) or a [DictWord](../interfaces/DictWord.md) object
+The ID of the `JMdict` entry (requires `dict`) or a [DictWord](../interfaces/DictWord.md) object
 
 ### dict?
 
 [`WordIDEntryMap`](../type-aliases/WordIDEntryMap.md) \| readonly [`DictWord`](../interfaces/DictWord.md)[]
 
-An array converted `JMdict` entries or a [WordIDEntryMap](../type-aliases/WordIDEntryMap.md) *(not needed if [searchedWord](#getword) is a [DictWord](../interfaces/DictWord.md) object)*
+An array converted `JMdict` entries or a [WordIDEntryMap](../type-aliases/WordIDEntryMap.md) *(not needed if `searchedWord` is a [DictWord](../interfaces/DictWord.md) object)*
 
 ### kanjiDic?
 

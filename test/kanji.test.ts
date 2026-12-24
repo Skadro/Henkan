@@ -71,8 +71,8 @@ function checkTransformedEntry(
   ).toBeTruthy();
   expect(
     transformedEntry.strokes !== undefined &&
-      transformedEntry.strokes.length > 0 &&
-      Number.isSafeInteger(Number.parseInt(transformedEntry.strokes)) &&
+      transformedEntry.strokes > 0 &&
+      Number.isSafeInteger(transformedEntry.strokes) &&
       transformedEntry.strokes === dictEntry.misc?.strokeNumber,
   ).toBeTruthy();
 

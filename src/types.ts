@@ -280,7 +280,7 @@ export interface DictKanjiMisc {
   /**
    * The stroke count of the kanji, including the radical
    */
-  strokeNumber?: string | undefined;
+  strokeNumber?: number | undefined;
   /**
    * The kanji grade level
    *
@@ -290,13 +290,13 @@ export interface DictKanjiMisc {
    *
    * 9-10 -> {@link https://en.wikipedia.org/wiki/Jinmeiy%C5%8D_kanji | Jinmeiyō kanji}
    */
-  grade?: string | undefined;
+  grade?: number | undefined;
   /**
    * The frequency-of-use ranking
    *
    * A number from `1` to `2500`
    */
-  frequency?: string | undefined;
+  frequency?: number | undefined;
   /**
    * The {@link https://en.wikipedia.org/wiki/Japanese-Language_Proficiency_Test#Previous_format_(1984%E2%80%932009) | pre-2010 JLPT} level
    */
@@ -777,7 +777,7 @@ export interface Kanji extends ResultEntry<"kanji"> {
   /**
    * @see {@link DictKanjiMisc.strokeNumber}
    */
-  strokes?: string | undefined;
+  strokes?: number | undefined;
   /**
    * @see {@link DictKanjiReadingMeaningGroup.meanings}
    */
@@ -813,11 +813,11 @@ export interface Kanji extends ResultEntry<"kanji"> {
   /**
    * @see {@link DictKanjiMisc.grade}
    */
-  grade?: string | undefined;
+  grade?: number | undefined;
   /**
    * @see {@link DictKanjiMisc.frequency}
    */
-  frequency?: string | undefined;
+  frequency?: number | undefined;
   /**
    * @see {@link DictKanjiMisc.jlpt}
    */

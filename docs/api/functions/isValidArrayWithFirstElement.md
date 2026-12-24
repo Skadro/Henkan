@@ -24,4 +24,4 @@ The argument
 
 `arg is any[]`
 
-Whether or not [arg](#isvalidarraywithfirstelement) is an array and has at least one element
+Whether or not `arg` is an array and has at least one element

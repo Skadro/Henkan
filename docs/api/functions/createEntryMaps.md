@@ -8,19 +8,19 @@
 
 > **createEntryMaps**(`jmDict?`, `jmNedict?`, `kanjiDic?`, `tanakaExamples?`, `wordDefinitionPairs?`, `svgList?`): [`EntryMaps`](../interfaces/EntryMaps.md)
 
-Defined in: [utils.ts:956](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L956)
+Defined in: [utils.ts:1021](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1021)
 
 Maps entry properties (IDs and kanji) with other entries.
 
-- [jmDict](#createentrymaps) => [WordIDEntryMap](../type-aliases/WordIDEntryMap.md), [KanjiWordsMap](../type-aliases/KanjiWordsMap.md)
+- If `jmDict` is provided => `WordIDEntryMap`, `KanjiWordsMap`
 
-- [jmNedict](#createentrymaps) => [NameIDEntryMap](../type-aliases/NameIDEntryMap.md)
+- If `jmNedict` is provided => `NameIDEntryMap`
 
-- [kanjiDic](#createentrymaps) => [KanjiEntryMap](../type-aliases/KanjiEntryMap.md), [KanjiSVGMap](../type-aliases/KanjiSVGMap.md) (only if [svgList](#createentrymaps) is present)
+- If `kanjiDic` is provided => `KanjiEntryMap`, `KanjiSVGMap` (only if `svgList` is present)
 
-- [tanakaExamples](#createentrymaps) => [EntryExamplesMap](../type-aliases/EntryExamplesMap.md) (requires [jmDict](#createentrymaps) or/and [jmNedict](#createentrymaps))
+- If `tanakaExamples` is provided => `EntryExamplesMap` (requires `jmDict` or/and `jmNedict`)
 
-- [wordDefinitionPairs](#createentrymaps) => [WordDefinitionsMap](../type-aliases/WordDefinitionsMap.md)
+- If `wordDefinitionPairs` is provided => `WordDefinitionsMap`
 
 ## Parameters
 

@@ -8,7 +8,7 @@
 
 > **getKanji**(`searchedKanji`, `dict?`, `jmDict?`, `svgList?`, `noteTypeName?`, `deckPath?`): [`Kanji`](../interfaces/Kanji.md) \| `undefined`
 
-Defined in: [utils.ts:1992](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1992)
+Defined in: [utils.ts:2057](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L2057)
 
 Transforms a converted `KANJIDIC` entry into a more readable format, by providing either the kanji or the [DictKanji](../interfaces/DictKanji.md) object directly.
 
@@ -18,13 +18,13 @@ Transforms a converted `KANJIDIC` entry into a more readable format, by providin
 
 `string` \| [`DictKanji`](../interfaces/DictKanji.md)
 
-The kanji character (requires [dict](#getkanji)) or a [DictKanji](../interfaces/DictKanji.md) object
+The kanji character (requires `dict` to be provided) or a [DictKanji](../interfaces/DictKanji.md) object
 
 ### dict?
 
 [`KanjiEntryMap`](../type-aliases/KanjiEntryMap.md) \| readonly [`DictKanji`](../interfaces/DictKanji.md)[]
 
-An array of converted `KANJIDIC` entries or a [KanjiEntryMap](../type-aliases/KanjiEntryMap.md) (not needed if [searchedKanji](#getkanji) is a [DictKanji](../interfaces/DictKanji.md) object)
+An array of converted `KANJIDIC` entries or a [KanjiEntryMap](../type-aliases/KanjiEntryMap.md) (not needed if `searchedKanji` is a [DictKanji](../interfaces/DictKanji.md) object)
 
 ### jmDict?
 

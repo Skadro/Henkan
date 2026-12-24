@@ -24,4 +24,4 @@ The argument
 
 `arg is any[]`
 
-Whether or not [arg](#isobjectarray) is an array of objects
+Whether or not `arg` is an array of objects

@@ -8,7 +8,7 @@
 
 > **getName**(`searchedName`, `dict?`, `kanjiDic?`, `examples?`, `noteTypeName?`, `deckPath?`): [`Name`](../interfaces/Name.md) \| `undefined`
 
-Defined in: [utils.ts:2756](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L2756)
+Defined in: [utils.ts:2821](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L2821)
 
 Transforms a converted `JMnedict` entry into a more readable format, by providing either its JMnedict entry ID or the [DictName](../interfaces/DictName.md) object directly.
 
@@ -18,13 +18,13 @@ Transforms a converted `JMnedict` entry into a more readable format, by providin
 
 `` `${number}` `` \| [`DictName`](../interfaces/DictName.md)
 
-The ID of the `JMnedict` entry (requires [dict](#getname)) or a [DictName](../interfaces/DictName.md) object
+The ID of the `JMnedict` entry (requires `dict` to be provided) or a [DictName](../interfaces/DictName.md) object
 
 ### dict?
 
 [`NameIDEntryMap`](../type-aliases/NameIDEntryMap.md) \| readonly [`DictName`](../interfaces/DictName.md)[]
 
-An array converted `JMnedict` entries or a [NameIDEntryMap](../type-aliases/NameIDEntryMap.md) *(not needed if [searchedName](#getname) is a [DictName](../interfaces/DictName.md) object)*
+An array converted `JMnedict` entries or a [NameIDEntryMap](../type-aliases/NameIDEntryMap.md) *(not needed if `searchedName` is a [DictName](../interfaces/DictName.md) object)*
 
 ### kanjiDic?
 

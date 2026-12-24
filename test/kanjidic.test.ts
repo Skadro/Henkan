@@ -19,8 +19,8 @@ describe("KANJIDIC conversion", () => {
           kanji.kanji.length === 1 &&
           regexps.kanji.test(kanji.kanji) &&
           kanji.misc?.strokeNumber !== undefined &&
-          kanji.misc.strokeNumber.length > 0 &&
-          Number.isSafeInteger(Number.parseInt(kanji.misc.strokeNumber)),
+          kanji.misc.strokeNumber > 0 &&
+          Number.isSafeInteger(kanji.misc.strokeNumber),
       ),
     ).toBeTruthy();
 
@@ -47,14 +47,14 @@ describe("KANJIDIC conversion", () => {
       convertedKanjidic.some(
         (kanji: DictKanji) =>
           kanji.misc?.strokeNumber !== undefined &&
-          kanji.misc.strokeNumber.length > 0 &&
-          Number.isSafeInteger(Number.parseInt(kanji.misc.strokeNumber)) &&
+          kanji.misc.strokeNumber > 0 &&
+          Number.isSafeInteger(kanji.misc.strokeNumber) &&
           kanji.misc.frequency !== undefined &&
-          kanji.misc.frequency.length > 0 &&
-          Number.isSafeInteger(Number.parseInt(kanji.misc.frequency)) &&
+          kanji.misc.frequency > 0 &&
+          Number.isSafeInteger(kanji.misc.frequency) &&
           kanji.misc.grade !== undefined &&
-          kanji.misc.grade.length > 0 &&
-          Number.isSafeInteger(Number.parseInt(kanji.misc.grade)) &&
+          kanji.misc.grade > 0 &&
+          Number.isSafeInteger(kanji.misc.grade) &&
           kanji.misc.jlpt?.length === 2 &&
           kanji.misc.jlpt.charAt(0) === "N" &&
           ["5", "4", "3", "2", "1"].includes(kanji.misc.jlpt.charAt(1)),

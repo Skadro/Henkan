@@ -8,7 +8,7 @@
 
 > **getKanjiExtended**(`info`, `kanji`, `dict?`, `useWords?`, `jmDict?`, `svgList?`, `noteTypeName?`, `deckPath?`, `sourceURL?`): [`Kanji`](../interfaces/Kanji.md) \| `undefined`
 
-Defined in: [utils.ts:2192](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L2192)
+Defined in: [utils.ts:2257](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L2257)
 
 Same as [getKanji](getKanji.md), but with possible extra info.
 
@@ -30,7 +30,7 @@ The kanji character or a [DictKanji](../interfaces/DictKanji.md) object
 
 [`KanjiEntryMap`](../type-aliases/KanjiEntryMap.md) \| readonly [`DictKanji`](../interfaces/DictKanji.md)[]
 
-An array of converted KANJIDIC entries or a [KanjiEntryMap](../type-aliases/KanjiEntryMap.md) *(not needed if [kanji](#getkanjiextended) is a [DictKanji](../interfaces/DictKanji.md) object)*
+An array of converted KANJIDIC entries or a [KanjiEntryMap](../type-aliases/KanjiEntryMap.md) *(not needed if `kanji` is a [DictKanji](../interfaces/DictKanji.md) object)*
 
 ### useWords?
 
@@ -66,7 +66,7 @@ The full Anki deck path
 
 `string`
 
-A link leading to the source of [info](#getkanjiextended)
+A link leading to the source of `info`
 
 ## Returns
 

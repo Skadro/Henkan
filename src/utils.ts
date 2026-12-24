@@ -1,7 +1,7 @@
 import { ReadStream } from "fs";
 import { createInterface, Interface } from "readline";
-import libxml from "libxmljs2";
-import xml from "xml2js";
+import { XMLParser } from "fast-xml-parser";
+import { XmlDocument, ParseOption } from "libxml2-wasm";
 import iconv from "iconv-lite";
 import {
   noteHeaderKeys,
@@ -71,7 +71,7 @@ export function capitalizeString(value: string): string {
 /**
  * Checks if the argument is an array and has at least one element.
  * @param arg The argument
- * @returns Whether or not {@link arg} is an array and has at least one element
+ * @returns Whether or not `arg` is an array and has at least one element
  */
 export function isValidArrayWithFirstElement(arg: unknown): arg is any[] {
   return Array.isArray(arg) && arg.length > 0;
@@ -80,7 +80,7 @@ export function isValidArrayWithFirstElement(arg: unknown): arg is any[] {
 /**
  * Checks if the argument is an array of strings.
  * @param arg The argument
- * @returns Whether or not {@link arg} is an array of strings
+ * @returns Whether or not `arg` is an array of strings
  */
 export function isStringArray(arg: unknown): arg is string[] {
   return (
@@ -92,7 +92,7 @@ export function isStringArray(arg: unknown): arg is string[] {
 /**
  * Checks if the argument is an array of object.
  * @param arg The argument
- * @returns Whether or not {@link arg} is an array of objects
+ * @returns Whether or not `arg` is an array of objects
  */
 export function isObjectArray(arg: unknown): arg is any[] {
   return (
@@ -205,7 +205,7 @@ export async function generateFurigana(
 }
 
 /**
- * Filters out all the old/rare or (if {@link wordIsCommon} is `true`) uncommon readings and kanji forms of a JMdict entry.
+ * Filters out all the old/rare or (if `wordIsCommon` is `true`) uncommon readings and kanji forms of a JMdict entry.
  * @param readings The word's readings
  * @param kanjiForms The word's kanji forms
  * @param wordIsCommon Whether or not the word is common
@@ -290,263 +290,179 @@ export function convertJMdict(
   xmlString: string,
   examples?: readonly TanakaExample[],
 ): DictWord[] {
-  const dictParsed: libxml.Document = libxml.parseXml(xmlString, {
-    dtdvalid: true,
-    nonet: false,
-    noent: true,
-    recover: false,
+  const dictParsed: XmlDocument = XmlDocument.fromString(xmlString, {
+    option: ParseOption.XML_PARSE_DTDVALID | ParseOption.XML_PARSE_NOENT,
   });
+
+  const resolvedXmlString: string = dictParsed.toString();
+
+  dictParsed.dispose();
+
+  const result: any = new XMLParser({
+    ignoreAttributes: false,
+    processEntities: true,
+  }).parse(resolvedXmlString);
+
   const dict: DictWord[] = [];
 
-  xml.parseString(dictParsed, (_err: Error | null, result: any) => {
-    const tanakaParts: Set<string> | undefined =
-      examples !== undefined && examples.length > 0
-        ? new Set<string>(
-            examples.flatMap((example: TanakaExample) =>
-              example.parts.flatMap((part: ExamplePart) => [
-                part.baseForm,
-                ...(part.reading !== undefined ? [part.reading] : []),
-                ...(part.referenceID !== undefined ? [part.referenceID] : []),
-              ]),
-            ),
-          )
-        : undefined;
+  const tanakaParts: Set<string> | undefined =
+    examples !== undefined && examples.length > 0
+      ? new Set<string>(
+          examples.flatMap((example: TanakaExample) =>
+            example.parts.flatMap((part: ExamplePart) => [
+              part.baseForm,
+              ...(part.reading !== undefined ? [part.reading] : []),
+              ...(part.referenceID !== undefined ? [part.referenceID] : []),
+            ]),
+          ),
+        )
+      : undefined;
 
-    for (const entry of result.JMdict.entry) {
-      const entryObj: DictWord = {
-        id: entry.ent_seq[0],
-        readings: [],
-        meanings: [],
-      };
+  for (const entry of result.JMdict.entry) {
+    const entryObj: DictWord = {
+      id: `${entry.ent_seq}`,
+      readings: [],
+      meanings: [],
+    };
 
-      const kanjiForms: any = entry.k_ele;
-      const readings: any = entry.r_ele;
-      const meanings: any = entry.sense;
+    const kanjiForms: any = entry.k_ele;
+    const readings: any = entry.r_ele;
+    const meanings: any = entry.sense;
 
-      if (isObjectArray(kanjiForms)) {
-        entryObj.kanjiForms = [];
+    if (kanjiForms !== undefined) {
+      entryObj.kanjiForms = [];
 
-        for (const kanjiForm of kanjiForms) {
-          const form: DictKanjiForm = {
-            form: kanjiForm.keb[0],
-          };
-
-          if (isStringArray(kanjiForm.ke_inf)) form.notes = kanjiForm.ke_inf;
-          if (isStringArray(kanjiForm.ke_pri)) {
-            form.commonness = kanjiForm.ke_pri;
-
-            if (entryObj.isCommon === undefined) entryObj.isCommon = true;
-          }
-
-          entryObj.kanjiForms.push(form);
-        }
-      }
-
-      for (const reading of readings) {
-        const readingObj: DictReading = {
-          reading: reading.reb[0],
+      for (const kanjiForm of isObjectArray(kanjiForms)
+        ? kanjiForms
+        : [kanjiForms]) {
+        const form: DictKanjiForm = {
+          form: kanjiForm.keb,
         };
 
-        if (isStringArray(reading.re_inf)) readingObj.notes = reading.re_inf;
-        if (isStringArray(reading.re_restr))
-          readingObj.kanjiFormRestrictions = reading.re_restr;
-
-        if (isStringArray(reading.re_pri)) {
-          readingObj.commonness = reading.re_pri;
+        if (kanjiForm.ke_inf !== undefined)
+          form.notes = isStringArray(kanjiForm.ke_inf)
+            ? kanjiForm.ke_inf
+            : [kanjiForm.ke_inf];
+        if (kanjiForm.ke_pri !== undefined) {
+          form.commonness = isStringArray(kanjiForm.ke_pri)
+            ? kanjiForm.ke_pri
+            : [kanjiForm.ke_pri];
 
           if (entryObj.isCommon === undefined) entryObj.isCommon = true;
         }
 
-        entryObj.readings.push(readingObj);
+        entryObj.kanjiForms.push(form);
       }
-
-      let usuallyInKanaMeanings: number = 0;
-
-      for (const meaning of meanings) {
-        const meaningObj: DictMeaning = { partOfSpeech: [], translations: [] };
-
-        meaningObj.partOfSpeech = meaning.pos;
-
-        meaningObj.translations = [];
-
-        for (const gloss of meaning.gloss) {
-          const translation: string = String(gloss._ ?? gloss).trim();
-          const type: string | undefined =
-            typeof gloss.$ === "object" && typeof gloss.$.g_type === "string"
-              ? gloss.$.g_type
-              : undefined;
-
-          if (translation.length > 0 && type !== undefined && type.length > 0)
-            meaningObj.translations.push({
-              translation: translation,
-              type: type,
-            });
-          else meaningObj.translations.push(translation);
-        }
-
-        if (isStringArray(meaning.xref)) meaningObj.references = meaning.xref;
-        if (isStringArray(meaning.stagk))
-          meaningObj.kanjiFormRestrictions = meaning.stagk;
-
-        if (isStringArray(meaning.stagr))
-          meaningObj.readingRestrictions = meaning.stagr;
-
-        if (isStringArray(meaning.ant)) meaningObj.antonyms = meaning.ant;
-        if (isStringArray(meaning.field)) meaningObj.fields = meaning.field;
-        if (isStringArray(meaning.s_inf)) meaningObj.info = meaning.s_inf;
-        if (isStringArray(meaning.misc)) {
-          meaningObj.misc = meaning.misc;
-
-          if (
-            meaningObj.misc !== undefined &&
-            meaningObj.misc.includes("word usually written using kana alone")
-          )
-            usuallyInKanaMeanings++;
-        }
-        if (isStringArray(meaning.dial)) meaningObj.dialects = meaning.dial;
-
-        entryObj.meanings.push(meaningObj);
-      }
-
-      if (entryObj.meanings.length === usuallyInKanaMeanings)
-        entryObj.usuallyInKana = true;
-
-      if (examples !== undefined) {
-        let existsExample: boolean = false;
-
-        if (tanakaParts !== undefined && tanakaParts.has(entryObj.id))
-          existsExample = true;
-
-        if (!existsExample) {
-          const rkf: ReadingsKanjiFormsPair = getValidForms(
-            entryObj.readings,
-            entryObj.kanjiForms,
-            entryObj.isCommon,
-          );
-
-          const validReadings: Set<string> = new Set<string>(
-            rkf.readings.map((r: DictReading) => r.reading),
-          );
-          const validKanjiForms: Set<string> | undefined =
-            rkf.kanjiForms !== undefined
-              ? new Set<string>(
-                  rkf.kanjiForms.map((kf: DictKanjiForm) => kf.form),
-                )
-              : undefined;
-
-          if (
-            validKanjiForms !== undefined &&
-            validKanjiForms.size > 0 &&
-            tanakaParts !== undefined
-          )
-            for (const kf of validKanjiForms)
-              if (tanakaParts.has(kf)) {
-                existsExample = true;
-                break;
-              }
-
-          if (
-            entryObj.kanjiForms === undefined &&
-            validReadings.size > 0 &&
-            tanakaParts !== undefined
-          )
-            for (const r of validReadings)
-              if (tanakaParts.has(r)) {
-                existsExample = true;
-                break;
-              }
-        }
-
-        if (existsExample) entryObj.hasPhrases = true;
-      }
-
-      dict.push(entryObj);
     }
-  });
 
-  return dict;
-}
-
-/**
- * Converts a JMnedict `JMnedict.xml` file into an array of {@link DictWord} objects.
- * @param xmlString The raw `JMnedict.xml` file contents
- * @param examples An array of converted `Tanaka Corpus` examples
- * @returns An array of converted {@link DictWord} objects
- */
-export function convertJMnedict(
-  xmlString: string,
-  examples?: readonly TanakaExample[],
-): DictName[] {
-  const dictParsed: libxml.Document = libxml.parseXml(xmlString, {
-    dtdvalid: true,
-    nonet: false,
-    noent: true,
-    recover: false,
-  });
-  const dict: DictName[] = [];
-
-  xml.parseString(dictParsed, (_err: Error | null, result: any) => {
-    const tanakaParts: Set<string> | undefined =
-      examples !== undefined && examples.length > 0
-        ? new Set<string>(
-            examples.flatMap((example: TanakaExample) =>
-              example.parts.flatMap((part: ExamplePart) => [
-                part.baseForm,
-                ...(part.reading !== undefined ? [part.reading] : []),
-                ...(part.referenceID !== undefined ? [part.referenceID] : []),
-              ]),
-            ),
-          )
-        : undefined;
-
-    for (const entry of result.JMnedict.entry) {
-      const entryObj: DictName = {
-        id: entry.ent_seq[0],
-        nameReadings: [],
-        meanings: [],
+    for (const reading of isObjectArray(readings) ? readings : [readings]) {
+      const readingObj: DictReading = {
+        reading: reading.reb,
       };
 
-      const kanjiForms: any = entry.k_ele;
-      const readings: any = entry.r_ele;
-      const translations: any = entry.trans;
+      if (reading.re_inf !== undefined)
+        readingObj.notes = isStringArray(reading.re_inf)
+          ? reading.re_inf
+          : [reading.re_inf];
+      if (reading.re_restr !== undefined)
+        readingObj.kanjiFormRestrictions = isStringArray(reading.re_restr)
+          ? reading.re_restr
+          : [reading.re_restr];
 
-      if (isObjectArray(kanjiForms)) {
-        entryObj.kanjiForms = [];
+      if (reading.re_pri !== undefined) {
+        readingObj.commonness = isStringArray(reading.re_pri)
+          ? reading.re_pri
+          : [reading.re_pri];
 
-        for (const kanjiForm of kanjiForms)
-          entryObj.kanjiForms.push({ form: kanjiForm.keb[0] });
+        if (entryObj.isCommon === undefined) entryObj.isCommon = true;
       }
 
-      for (const reading of readings) {
-        const readingObj: DictReading = {
-          reading: reading.reb[0],
-        };
+      entryObj.readings.push(readingObj);
+    }
 
-        if (isStringArray(reading.re_restr))
-          readingObj.kanjiFormRestrictions = reading.re_restr;
+    let usuallyInKanaMeanings: number = 0;
 
-        if (isStringArray(reading.re_pri)) {
-          readingObj.commonness = reading.re_pri;
+    for (const meaning of isObjectArray(meanings) ? meanings : [meanings]) {
+      const meaningObj: DictMeaning = { partOfSpeech: [], translations: [] };
 
-          entryObj.isCommon = true;
-        }
+      meaningObj.partOfSpeech = isStringArray(meaning.pos)
+        ? meaning.pos
+        : [meaning.pos];
 
-        entryObj.nameReadings.push(readingObj);
+      meaningObj.translations = [];
+
+      for (const gloss of Array.isArray(meaning.gloss)
+        ? meaning.gloss
+        : [meaning.gloss]) {
+        const translation: string = String(gloss["#text"] ?? gloss).trim();
+        const type: string | undefined =
+          typeof gloss["@_g_type"] === "string" ? gloss["@_g_type"] : undefined;
+
+        if (translation.length > 0 && type !== undefined && type.length > 0)
+          meaningObj.translations.push({
+            translation: translation,
+            type: type,
+          });
+        else meaningObj.translations.push(translation);
       }
 
-      for (const trans of translations)
-        entryObj.meanings.push({
-          translations: trans.trans_det,
-          ...(isStringArray(trans.name_type)
-            ? { nameTypes: trans.name_type }
-            : {}),
-        });
+      if (meaning.xref !== undefined)
+        meaningObj.references = isStringArray(meaning.xref)
+          ? meaning.xref
+          : [meaning.xref];
+      if (meaning.stagk !== undefined)
+        meaningObj.kanjiFormRestrictions = isStringArray(meaning.stagk)
+          ? meaning.stagk
+          : [meaning.stagk];
 
-      if (examples !== undefined) {
-        let existsExample: boolean = false;
+      if (meaning.stagr !== undefined)
+        meaningObj.readingRestrictions = isStringArray(meaning.stagr)
+          ? meaning.stagr
+          : [meaning.stagr];
 
+      if (meaning.ant !== undefined)
+        meaningObj.antonyms = isStringArray(meaning.ant)
+          ? meaning.ant
+          : [meaning.ant];
+      if (meaning.field !== undefined)
+        meaningObj.fields = isStringArray(meaning.field)
+          ? meaning.field
+          : [meaning.field];
+      if (meaning.s_inf !== undefined)
+        meaningObj.info = isStringArray(meaning.s_inf)
+          ? meaning.s_inf
+          : [meaning.s_inf];
+      if (meaning.misc !== undefined) {
+        meaningObj.misc = isStringArray(meaning.misc)
+          ? meaning.misc
+          : [meaning.misc];
+
+        if (
+          meaningObj.misc !== undefined &&
+          meaningObj.misc.includes("word usually written using kana alone")
+        )
+          usuallyInKanaMeanings++;
+      }
+      if (meaning.dial !== undefined)
+        meaningObj.dialects = isStringArray(meaning.dial)
+          ? meaning.dial
+          : [meaning.dial];
+
+      entryObj.meanings.push(meaningObj);
+    }
+
+    if (entryObj.meanings.length === usuallyInKanaMeanings)
+      entryObj.usuallyInKana = true;
+
+    if (examples !== undefined) {
+      let existsExample: boolean = false;
+
+      if (tanakaParts !== undefined && tanakaParts.has(entryObj.id))
+        existsExample = true;
+
+      if (!existsExample) {
         const rkf: ReadingsKanjiFormsPair = getValidForms(
-          entryObj.nameReadings,
+          entryObj.readings,
           entryObj.kanjiForms,
           entryObj.isCommon,
         );
@@ -582,13 +498,156 @@ export function convertJMnedict(
               existsExample = true;
               break;
             }
-
-        if (existsExample) entryObj.hasPhrases = true;
       }
 
-      dict.push(entryObj);
+      if (existsExample) entryObj.hasPhrases = true;
     }
+
+    dict.push(entryObj);
+  }
+
+  return dict;
+}
+
+/**
+ * Converts a JMnedict `JMnedict.xml` file into an array of {@link DictWord} objects.
+ * @param xmlString The raw `JMnedict.xml` file contents
+ * @param examples An array of converted `Tanaka Corpus` examples
+ * @returns An array of converted {@link DictWord} objects
+ */
+export function convertJMnedict(
+  xmlString: string,
+  examples?: readonly TanakaExample[],
+): DictName[] {
+  const dictParsed: XmlDocument = XmlDocument.fromString(xmlString, {
+    option: ParseOption.XML_PARSE_DTDVALID | ParseOption.XML_PARSE_NOENT,
   });
+
+  const resolvedXmlString: string = dictParsed.toString();
+
+  dictParsed.dispose();
+
+  const result: any = new XMLParser({
+    ignoreAttributes: false,
+    processEntities: true,
+  }).parse(resolvedXmlString);
+
+  const dict: DictName[] = [];
+
+  const tanakaParts: Set<string> | undefined =
+    examples !== undefined && examples.length > 0
+      ? new Set<string>(
+          examples.flatMap((example: TanakaExample) =>
+            example.parts.flatMap((part: ExamplePart) => [
+              part.baseForm,
+              ...(part.reading !== undefined ? [part.reading] : []),
+              ...(part.referenceID !== undefined ? [part.referenceID] : []),
+            ]),
+          ),
+        )
+      : undefined;
+
+  for (const entry of result.JMnedict.entry) {
+    const entryObj: DictName = {
+      id: `${entry.ent_seq}`,
+      nameReadings: [],
+      meanings: [],
+    };
+
+    const kanjiForms: any = entry.k_ele;
+    const readings: any = entry.r_ele;
+    const translations: any = entry.trans;
+
+    if (kanjiForms !== undefined) {
+      entryObj.kanjiForms = [];
+
+      for (const kanjiForm of isObjectArray(kanjiForms)
+        ? kanjiForms
+        : [kanjiForms])
+        entryObj.kanjiForms.push({ form: kanjiForm.keb });
+    }
+
+    for (const reading of isObjectArray(readings) ? readings : [readings]) {
+      const readingObj: DictReading = {
+        reading: reading.reb,
+      };
+
+      if (reading.re_restr !== undefined)
+        readingObj.kanjiFormRestrictions = isStringArray(reading.re_restr)
+          ? reading.re_restr
+          : [reading.re_restr];
+
+      if (reading.re_pri !== undefined) {
+        readingObj.commonness = isStringArray(reading.re_pri)
+          ? reading.re_pri
+          : [reading.re_pri];
+
+        entryObj.isCommon = true;
+      }
+
+      entryObj.nameReadings.push(readingObj);
+    }
+
+    for (const trans of isObjectArray(translations)
+      ? translations
+      : [translations])
+      entryObj.meanings.push({
+        translations: isStringArray(trans.trans_det)
+          ? trans.trans_det
+          : [trans.trans_det],
+        ...(trans.name_type !== undefined
+          ? {
+              nameTypes: isStringArray(trans.name_type)
+                ? trans.name_type
+                : [trans.name_type],
+            }
+          : {}),
+      });
+
+    if (examples !== undefined) {
+      let existsExample: boolean = false;
+
+      const rkf: ReadingsKanjiFormsPair = getValidForms(
+        entryObj.nameReadings,
+        entryObj.kanjiForms,
+        entryObj.isCommon,
+      );
+
+      const validReadings: Set<string> = new Set<string>(
+        rkf.readings.map((r: DictReading) => r.reading),
+      );
+      const validKanjiForms: Set<string> | undefined =
+        rkf.kanjiForms !== undefined
+          ? new Set<string>(rkf.kanjiForms.map((kf: DictKanjiForm) => kf.form))
+          : undefined;
+
+      if (
+        validKanjiForms !== undefined &&
+        validKanjiForms.size > 0 &&
+        tanakaParts !== undefined
+      )
+        for (const kf of validKanjiForms)
+          if (tanakaParts.has(kf)) {
+            existsExample = true;
+            break;
+          }
+
+      if (
+        entryObj.kanjiForms === undefined &&
+        validReadings.size > 0 &&
+        tanakaParts !== undefined
+      )
+        for (const r of validReadings)
+          if (tanakaParts.has(r)) {
+            existsExample = true;
+            break;
+          }
+
+      if (existsExample) entryObj.hasPhrases = true;
+    }
+
+    dict.push(entryObj);
+  }
 
   return dict;
 }
@@ -599,93 +658,99 @@ export function convertJMnedict(
  * @returns An array of converted {@link DictKanji} objects
  */
 export function convertKanjiDic(xmlString: string): DictKanji[] {
-  const dictParsed: libxml.Document = libxml.parseXml(xmlString, {
-    dtdvalid: true,
-    nonet: false,
-    noent: true,
-    recover: false,
+  const dictParsed: XmlDocument = XmlDocument.fromString(xmlString, {
+    option: ParseOption.XML_PARSE_DTDVALID | ParseOption.XML_PARSE_NOENT,
   });
+
+  const resolvedXmlString: string = dictParsed.toString();
+
+  dictParsed.dispose();
+
+  const result: any = new XMLParser({
+    ignoreAttributes: false,
+    processEntities: true,
+  }).parse(resolvedXmlString);
+
   const dict: DictKanji[] = [];
 
-  xml.parseString(dictParsed, (_err: Error | null, result: any) => {
-    for (const entry of result.kanjidic2.character) {
-      const kanjiObj: DictKanji = {
-        kanji: entry.literal[0],
-        readingMeaning: [],
+  for (const entry of result.kanjidic2.character) {
+    const kanjiObj: DictKanji = {
+      kanji: entry.literal,
+      readingMeaning: [],
+    };
+
+    if (typeof kanjiObj.kanji === "string" && kanjiObj.kanji.length === 1) {
+      const misc: any = entry.misc;
+
+      kanjiObj.misc = {
+        strokeNumber: Array.isArray(misc.stroke_count)
+          ? misc.stroke_count[0]
+          : misc.stroke_count,
       };
 
-      if (typeof kanjiObj.kanji === "string" && kanjiObj.kanji.length === 1) {
-        const misc: any = entry.misc[0];
+      if (typeof misc.grade === "number") kanjiObj.misc.grade = misc.grade;
+      if (typeof misc.freq === "number") kanjiObj.misc.frequency = misc.freq;
+      if (typeof misc.jlpt === "number" && [5, 4, 3, 2, 1].includes(misc.jlpt))
+        kanjiObj.misc.jlpt = `N${misc.jlpt}`;
 
-        kanjiObj.misc = { strokeNumber: misc.stroke_count[0] };
+      if (entry.reading_meaning !== undefined) {
+        const rmObj: DictKanjiReadingMeaning = { groups: [] };
 
-        if (isStringArray(misc.grade)) kanjiObj.misc.grade = misc.grade[0];
-        if (isStringArray(misc.freq)) kanjiObj.misc.frequency = misc.freq[0];
-        if (
-          isStringArray(misc.jlpt) &&
-          ["5", "4", "3", "2", "1"].includes(misc.jlpt[0])
-        )
-          kanjiObj.misc.jlpt = `N${Number(String(misc.jlpt[0]))}`;
+        const groupObj: DictKanjiReadingMeaningGroup = {
+          readings: [],
+          meanings: [],
+        };
 
-        if (isObjectArray(entry.reading_meaning))
-          for (const rm of entry.reading_meaning) {
-            const rmObj: DictKanjiReadingMeaning = { groups: [] };
+        if (entry.reading_meaning.rmgroup.reading !== undefined)
+          for (const reading of isObjectArray(
+            entry.reading_meaning.rmgroup.reading,
+          )
+            ? entry.reading_meaning.rmgroup.reading
+            : [entry.reading_meaning.rmgroup.reading])
+            if (
+              typeof reading["#text"] === "string" &&
+              (reading["@_r_type"] === "ja_on" ||
+                reading["@_r_type"] === "ja_kun")
+            )
+              groupObj.readings!.push({
+                reading: reading["#text"],
+                type: reading["@_r_type"],
+              });
 
-            for (const group of rm.rmgroup) {
-              const groupObj: DictKanjiReadingMeaningGroup = {
-                readings: [],
-                meanings: [],
-              };
-
-              if (isObjectArray(group.reading))
-                for (const reading of group.reading)
-                  if (
-                    typeof reading._ === "string" &&
-                    typeof reading.$ === "object" &&
-                    (reading.$.r_type === "ja_on" ||
-                      reading.$.r_type === "ja_kun")
-                  )
-                    groupObj.readings!.push({
-                      reading: reading._,
-                      type: reading.$.r_type,
-                    });
-
-              if (Array.isArray(group.meaning))
-                for (const meaning of group.meaning)
-                  if (typeof meaning === "string") {
-                    if (
-                      kanjiObj.isKokuji === undefined &&
-                      meaning === "(kokuji)"
-                    ) {
-                      kanjiObj.isKokuji = true;
-                      continue;
-                    }
-
-                    groupObj.meanings!.push(meaning);
-                  }
-
-              if (
-                groupObj.readings!.length > 0 ||
-                groupObj.meanings!.length > 0
-              ) {
-                if (groupObj.readings!.length === 0) delete groupObj.readings;
-                if (groupObj.meanings!.length === 0) delete groupObj.meanings;
-
-                rmObj.groups!.push(groupObj);
+        if (entry.reading_meaning.rmgroup.meaning !== undefined)
+          for (const meaning of Array.isArray(
+            entry.reading_meaning.rmgroup.meaning,
+          )
+            ? entry.reading_meaning.rmgroup.meaning
+            : [entry.reading_meaning.rmgroup.meaning])
+            if (typeof meaning === "string") {
+              if (kanjiObj.isKokuji === undefined && meaning === "(kokuji)") {
+                kanjiObj.isKokuji = true;
+                continue;
               }
+
+              groupObj.meanings!.push(meaning);
             }
 
-            if (isStringArray(rm.nanori) && rm.nanori.length > 0)
-              rmObj.nanori = rm.nanori;
+        if (groupObj.readings!.length > 0 || groupObj.meanings!.length > 0) {
+          if (groupObj.readings!.length === 0) delete groupObj.readings;
+          if (groupObj.meanings!.length === 0) delete groupObj.meanings;
 
-            if (rmObj.groups!.length > 0 || rmObj.nanori !== undefined)
-              kanjiObj.readingMeaning!.push(rmObj);
-          }
+          rmObj.groups!.push(groupObj);
+        }
 
-        dict.push(kanjiObj);
+        if (entry.reading_meaning.nanori !== undefined)
+          rmObj.nanori = isStringArray(entry.reading_meaning.nanori)
+            ? entry.reading_meaning.nanori
+            : [entry.reading_meaning.nanori];
+
+        if (rmObj.groups!.length > 0 || rmObj.nanori !== undefined)
+          kanjiObj.readingMeaning!.push(rmObj);
       }
+
+      dict.push(kanjiObj);
     }
-  });
+  }
 
   return dict;
 }
@@ -935,15 +1000,15 @@ export function convertKradFile(
 /**
  * Maps entry properties (IDs and kanji) with other entries.
  *
- * - {@link jmDict} => {@link WordIDEntryMap}, {@link KanjiWordsMap}
+ * - If `jmDict` is provided => `WordIDEntryMap`, `KanjiWordsMap`
  *
- * - {@link jmNedict} => {@link NameIDEntryMap}
+ * - If `jmNedict` is provided => `NameIDEntryMap`
  *
- * - {@link kanjiDic} => {@link KanjiEntryMap}, {@link KanjiSVGMap} (only if {@link svgList} is present)
+ * - If `kanjiDic` is provided => `KanjiEntryMap`, `KanjiSVGMap` (only if `svgList` is present)
  *
- * - {@link tanakaExamples} => {@link EntryExamplesMap} (requires {@link jmDict} or/and {@link jmNedict})
+ * - If `tanakaExamples` is provided => `EntryExamplesMap` (requires `jmDict` or/and `jmNedict`)
  *
- * - {@link wordDefinitionPairs} => {@link WordDefinitionsMap}
+ * - If `wordDefinitionPairs` is provided => `WordDefinitionsMap`
  *
  * @param jmDict An array of converted `JMdict` entries
  * @param jmNedict
@@ -1981,8 +2046,8 @@ const wordAddNoteArray: (
 
 /**
  * Transforms a converted `KANJIDIC` entry into a more readable format, by providing either the kanji or the {@link DictKanji} object directly.
- * @param searchedKanji The kanji character (requires {@link dict}) or a {@link DictKanji} object
- * @param dict An array of converted `KANJIDIC` entries or a {@link KanjiEntryMap} (not needed if {@link searchedKanji} is a {@link DictKanji} object)
+ * @param searchedKanji The kanji character (requires `dict` to be provided) or a {@link DictKanji} object
+ * @param dict An array of converted `KANJIDIC` entries or a {@link KanjiEntryMap} (not needed if `searchedKanji` is a {@link DictKanji} object)
  * @param jmDict An array of converted `JMdict` entries or a {@link KanjiWordsMap}
  * @param svgList An array of SVG file names or a {@link KanjiSVGMap}
  * @param noteTypeName The Anki note type name
@@ -2180,13 +2245,13 @@ export function getKanji(
  * Same as {@link getKanji}, but with possible extra info.
  * @param info Additional info for the kanji (mnemonic, components, words)
  * @param kanji The kanji character or a {@link DictKanji} object
- * @param dict An array of converted KANJIDIC entries or a {@link KanjiEntryMap} *(not needed if {@link kanji} is a {@link DictKanji} object)*
+ * @param dict An array of converted KANJIDIC entries or a {@link KanjiEntryMap} *(not needed if `kanji` is a {@link DictKanji} object)*
  * @param useWords Whether or not to use the words provided in the `info` object (if present) instead of other words from `JMdict`
  * @param jmDict An array of converted `JMdict` entries or a {@link KanjiWordsMap}
  * @param svgList An array of SVG file names or a {@link KanjiSVGMap}
  * @param noteTypeName The Anki note type name
  * @param deckPath The full Anki deck path
- * @param sourceURL A link leading to the source of {@link info}
+ * @param sourceURL A link leading to the source of `info`
  * @returns The transformed {@link DictKanji} object
  */
 export function getKanjiExtended(
@@ -2251,8 +2316,8 @@ export function getKanjiExtended(
 
 /**
  * Transforms a converted `JMdict` entry into a more readable format, by providing either its JMdict entry ID or the {@link DictWord} object directly.
- * @param searchedWord The ID of the `JMdict` entry (requires {@link dict}) or a {@link DictWord} object
- * @param dict An array converted `JMdict` entries or a {@link WordIDEntryMap} *(not needed if {@link searchedWord} is a {@link DictWord} object)*
+ * @param searchedWord The ID of the `JMdict` entry (requires `dict`) or a {@link DictWord} object
+ * @param dict An array converted `JMdict` entries or a {@link WordIDEntryMap} *(not needed if `searchedWord` is a {@link DictWord} object)*
  * @param kanjiDic An array of converted `KANJIDIC` entries or a {@link KanjiEntryMap}
  * @param examples An array of converted `Tanaka Corpus` examples or a {@link EntryExamplesMap}
  * @param definitions An array of `ja.wiktionary.org` word-definitions pairs or a {@link WordDefinitionsMap}
@@ -2745,8 +2810,8 @@ export function getWord(
 
 /**
  * Transforms a converted `JMnedict` entry into a more readable format, by providing either its JMnedict entry ID or the {@link DictName} object directly.
- * @param searchedName The ID of the `JMnedict` entry (requires {@link dict}) or a {@link DictName} object
- * @param dict An array converted `JMnedict` entries or a {@link NameIDEntryMap} *(not needed if {@link searchedName} is a {@link DictName} object)*
+ * @param searchedName The ID of the `JMnedict` entry (requires `dict` to be provided) or a {@link DictName} object
+ * @param dict An array converted `JMnedict` entries or a {@link NameIDEntryMap} *(not needed if `searchedName` is a {@link DictName} object)*
  * @param kanjiDic An array of converted `KANJIDIC` entries or a {@link KanjiEntryMap}
  * @param examples An array of converted `Tanaka Corpus` examples or a {@link EntryExamplesMap}
  * @param noteTypeName The Anki note type name

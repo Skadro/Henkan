@@ -68,7 +68,7 @@ Whether or not this kanji object contains information extracted from [source](#s
 
 ### frequency?
 
-> `optional` **frequency?**: `string`
+> `optional` **frequency?**: `number`
 
 Defined in: [types.ts:820](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L820)
 
@@ -80,7 +80,7 @@ Defined in: [types.ts:820](https://github.com/Skadro/Henkan/blob/main/src/types.
 
 ### grade?
 
-> `optional` **grade?**: `string`
+> `optional` **grade?**: `number`
 
 Defined in: [types.ts:816](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L816)
 
@@ -232,7 +232,7 @@ The source (besides KANJIDIC) from which data for this kanji has been extracted
 
 ### strokes?
 
-> `optional` **strokes?**: `string`
+> `optional` **strokes?**: `number`
 
 Defined in: [types.ts:780](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L780)
 

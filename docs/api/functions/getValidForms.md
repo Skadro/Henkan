@@ -10,7 +10,7 @@
 
 Defined in: [utils.ts:214](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L214)
 
-Filters out all the old/rare or (if [wordIsCommon](#getvalidforms) is `true`) uncommon readings and kanji forms of a JMdict entry.
+Filters out all the old/rare or (if `wordIsCommon` is `true`) uncommon readings and kanji forms of a JMdict entry.
 
 ## Parameters
 

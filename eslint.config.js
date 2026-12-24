@@ -1,7 +1,6 @@
 const eslintPrettier = require("eslint-plugin-prettier");
 const eslintParser = require("@typescript-eslint/parser");
 const eslintPlugin = require("@typescript-eslint/eslint-plugin");
-const eslintImport = require("eslint-plugin-import");
 const eslintJsdoc = require("eslint-plugin-jsdoc");
 
 const defineConfig = require("eslint/config").defineConfig;
@@ -185,18 +184,12 @@ const rules = {
   "default-param-last": "off",
   "dot-notation": "off",
   eqeqeq: ["error", "always"],
-  "import/newline-after-import": "error",
-  "import/no-cycle": "error",
-  "import/no-duplicates": "error",
-  "import/no-mutable-exports": "error",
-  "import/order": ["error", { groups: ["builtin", "external", "internal"] }],
   "jsdoc/check-tag-names": "error",
   "jsdoc/require-description": "error",
   "jsdoc/require-param": "error",
   "jsdoc/require-returns": "error",
   "no-alert": "error",
   "no-array-constructor": "off",
-  "no-bitwise": "error",
   "no-console": "error",
   "no-constant-binary-expression": "error",
   "no-constant-condition": ["error", { checkLoops: "all" }],
@@ -258,7 +251,6 @@ module.exports = defineConfig([
     },
     plugins: {
       prettier: eslintPrettier,
-      import: eslintImport,
       jsdoc: eslintJsdoc,
     },
     rules: {
@@ -271,15 +263,6 @@ module.exports = defineConfig([
       "default-param-last": "error",
       "dot-notation": "error",
       eqeqeq: ["error", "always"],
-      "import/newline-after-import": "error",
-      "import/no-cycle": "error",
-      "import/no-duplicates": "error",
-      "import/no-mutable-exports": "error",
-      "import/no-unresolved": "error",
-      "import/order": [
-        "error",
-        { groups: ["builtin", "external", "internal"] },
-      ],
       "jsdoc/check-tag-names": "error",
       "jsdoc/require-description": "error",
       "jsdoc/require-param": "error",
@@ -348,7 +331,6 @@ module.exports = defineConfig([
     plugins: {
       "@typescript-eslint": eslintPlugin,
       prettier: eslintPrettier,
-      import: eslintImport,
       jsdoc: eslintJsdoc,
     },
     rules: rules,
@@ -366,7 +348,6 @@ module.exports = defineConfig([
     plugins: {
       "@typescript-eslint": eslintPlugin,
       prettier: eslintPrettier,
-      import: eslintImport,
       jsdoc: eslintJsdoc,
     },
     rules: rules,

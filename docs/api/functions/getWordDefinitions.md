@@ -8,7 +8,7 @@
 
 > **getWordDefinitions**(`wiktionaryEntries`, `jmDict`): [`WordDefinitionPair`](../interfaces/WordDefinitionPair.md)[]
 
-Defined in: [utils.ts:1329](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1329)
+Defined in: [utils.ts:1394](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1394)
 
 Pairs Japanese definitions with JMdict word entries
 

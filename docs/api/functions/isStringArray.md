@@ -24,4 +24,4 @@ The argument
 
 `arg is string[]`
 
-Whether or not [arg](#isstringarray) is an array of strings
+Whether or not `arg` is an array of strings

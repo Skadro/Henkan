@@ -8,7 +8,7 @@
 
 > **convertJMnedict**(`xmlString`, `examples?`): [`DictName`](../interfaces/DictName.md)[]
 
-Defined in: [utils.ts:476](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L476)
+Defined in: [utils.ts:518](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L518)
 
 Converts a JMnedict `JMnedict.xml` file into an array of [DictWord](../interfaces/DictWord.md) objects.
 
