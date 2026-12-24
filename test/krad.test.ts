@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, inject } from "vitest";
-import { DictKanji, DictKanjiWithRadicals, Kana } from "../src/types";
-import { convertKanjiDic, convertKradFile } from "../src/utils";
+import { DictKanji, DictKanjiWithRadicals, Kana } from "../src/types.ts";
+import { convertKanjiDic, convertKradFile } from "../src/utils.ts";
 
 let convertedKanjiDic: DictKanji[];
 

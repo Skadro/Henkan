@@ -1,9 +1,9 @@
 import { describe, it, expect, inject } from "vitest";
-import { ExamplePart, TanakaExample } from "../src/types";
+import { ExamplePart, TanakaExample } from "../src/types.ts";
 import {
   convertTanakaCorpus,
   convertTanakaCorpusWithFurigana,
-} from "../src/utils";
+} from "../src/utils.ts";
 
 function checkCorpus(
   convertedTanakaCorpus: TanakaExample[],

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, inject } from "vitest";
-import { DictName, NeDictMeaning, TanakaExample } from "../src/types";
-import { convertJMnedict, convertTanakaCorpus } from "../src/utils";
+import { DictName, NeDictMeaning, TanakaExample } from "../src/types.ts";
+import { convertJMnedict, convertTanakaCorpus } from "../src/utils.ts";
 
 function checkDict(arr: DictName[], checkPhrases?: true): void {
   expect(arr.length).toBeGreaterThan(0);

@@ -9,7 +9,7 @@ import {
   notSearchedForms,
   posList,
   regexps,
-} from "./constants";
+} from "./constants.ts";
 import {
   DefaultNoteInfo,
   Definition,
@@ -54,7 +54,7 @@ import {
   WordDefinitionPair,
   WordDefinitionsMap,
   WordIDEntryMap,
-} from "./types";
+} from "./types.ts";
 
 const Kuroshiro: any = require("kuroshiro");
 const KuromojiAnalyzer: any = require("kuroshiro-analyzer-kuromoji");

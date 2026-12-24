@@ -1,6 +1,6 @@
 import { describe, it, expect, inject } from "vitest";
-import { Kana } from "../src/types";
-import { generateAnkiNote, generateAnkiNotesFile } from "../src/utils";
+import { Kana } from "../src/types.ts";
+import { generateAnkiNote, generateAnkiNotesFile } from "../src/utils.ts";
 
 describe("kana note generation", () => {
   it("note generation", () => {

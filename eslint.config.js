@@ -1,9 +1,9 @@
-const eslintPrettier = require("eslint-plugin-prettier");
-const eslintParser = require("@typescript-eslint/parser");
-const eslintPlugin = require("@typescript-eslint/eslint-plugin");
-const eslintJsdoc = require("eslint-plugin-jsdoc");
+import eslintPrettier from "eslint-plugin-prettier";
+import eslintParser from "@typescript-eslint/parser";
+import eslintPlugin from "@typescript-eslint/eslint-plugin";
+import eslintJsdoc from "eslint-plugin-jsdoc";
 
-const defineConfig = require("eslint/config").defineConfig;
+import { defineConfig } from "eslint/config";
 
 const rules = {
   "@typescript-eslint/adjacent-overload-signatures": "error",
@@ -239,7 +239,7 @@ const rules = {
   "require-atomic-updates": "error",
 };
 
-module.exports = defineConfig([
+export default defineConfig([
   {
     ignores: ["dist/**", "node_modules/**"],
   },

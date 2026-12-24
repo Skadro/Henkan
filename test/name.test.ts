@@ -8,7 +8,7 @@ import {
   TanakaExample,
   Name,
   StringNumber,
-} from "../src/types";
+} from "../src/types.ts";
 import {
   convertJMnedict,
   convertKanjiDic,
@@ -20,7 +20,7 @@ import {
   getName,
   isName,
   shuffleArray,
-} from "../src/utils";
+} from "../src/utils.ts";
 
 function checkTransformedEntry(
   transformedEntry: Name,

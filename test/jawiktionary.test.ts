@@ -13,14 +13,14 @@ import {
   JaWiktionaryEntry,
   JaWiktionaryEntrySense,
   WordDefinitionPair,
-} from "../src/types";
+} from "../src/types.ts";
 import {
   convertJawiktionaryAsync,
   convertJawiktionarySync,
   convertJMdict,
   getWordDefinitions,
   getWordDefinitionsWithFurigana,
-} from "../src/utils";
+} from "../src/utils.ts";
 
 let convertedJmdict: DictWord[];
 

@@ -3,9 +3,9 @@ import {
   DictKanji,
   DictKanjiReadingMeaning,
   DictKanjiReadingMeaningGroup,
-} from "../src/types";
-import { convertKanjiDic } from "../src/utils";
-import { regexps } from "../src/constants";
+} from "../src/types.ts";
+import { convertKanjiDic } from "../src/utils.ts";
+import { regexps } from "../src/constants.ts";
 
 describe("KANJIDIC conversion", () => {
   it("conversion", () => {

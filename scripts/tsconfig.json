@@ -1,0 +1,52 @@
+{
+    "compilerOptions": {
+        // Modules
+        "target": "esnext",
+        "lib": ["ESNext"],
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "resolveJsonModule": true,
+
+        // Type checking
+        "allowUnreachableCode": false,
+        "allowUnusedLabels": false,
+        "exactOptionalPropertyTypes": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUncheckedIndexedAccess": true,
+        "useUnknownInCatchVariables": true,
+        "noImplicitAny": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noImplicitThis": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "strict": true,
+        "strictBindCallApply": true,
+        "strictFunctionTypes": true,
+        "strictNullChecks": true,
+        "strictPropertyInitialization": true,
+        "types": ["node"],
+
+        // Emit
+        "declaration": true,
+        "declarationMap": true,
+        "preserveConstEnums": true,
+        "rewriteRelativeImportExtensions": true,
+
+        // JavaScript support
+        "allowJs": false,
+        "checkJs": false,
+
+        // Editor support
+        "disableSizeLimit": true,
+
+        // Interlop constraints
+        "preserveSymlinks": true,
+
+        // Output formatting
+        "pretty": true,
+        
+        // Completeness
+        "skipLibCheck": true
+    }
+}

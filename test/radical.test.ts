@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, inject } from "vitest";
-import { Radical } from "../src/types";
-import { generateAnkiNote, generateAnkiNotesFile } from "../src/utils";
+import { Radical } from "../src/types.ts";
+import { generateAnkiNote, generateAnkiNotesFile } from "../src/utils.ts";
 
 let radicals: readonly Radical[];
 

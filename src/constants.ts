@@ -1,4 +1,4 @@
-import { NoteHeaderKeys, POS, UsefulRegExps } from "./types";
+import { NoteHeaderKeys, POS, UsefulRegExps } from "./types.ts";
 
 export const regexps: UsefulRegExps = {
   hiragana: /[\u{3040}-\u{309F}]/u,

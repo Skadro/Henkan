@@ -12,7 +12,7 @@ import {
   Reading,
   Translation,
   Word,
-} from "../src/types";
+} from "../src/types.ts";
 import {
   convertJMdict,
   convertKanjiDic,
@@ -23,8 +23,8 @@ import {
   getKanjiExtended,
   isKanji,
   shuffleArray,
-} from "../src/utils";
-import { regexps } from "../src/constants";
+} from "../src/utils.ts";
+import { regexps } from "../src/constants.ts";
 
 function checkTransformedEntry(
   transformedEntry: Kanji,

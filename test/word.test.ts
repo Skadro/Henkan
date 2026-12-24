@@ -9,7 +9,7 @@ import {
   TanakaExample,
   Word,
   WordDefinitionPair,
-} from "../src/types";
+} from "../src/types.ts";
 import {
   convertJawiktionarySync,
   convertJMdict,
@@ -24,7 +24,7 @@ import {
   getWordDefinitionsWithFurigana,
   isWord,
   shuffleArray,
-} from "../src/utils";
+} from "../src/utils.ts";
 
 function checkTransformedEntry(
   transformedEntry: Word,

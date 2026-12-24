@@ -1,6 +1,6 @@
 {
   "name": "henkan",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "description": "Converter & Simplifier for JMdict, JMnedict, KANJIDIC, KRADFILE2, RADKFILE2 and Tanaka Corpus",
   "keywords": [
     "fjsd",
@@ -35,14 +35,13 @@
     "email": "skadro21@gmail.com"
   },
   "license": "MIT",
-  "main": "dist/index.cjs.js",
-  "module": "dist/index.mjs",
-  "types": "dist/types/index.d.ts",
+  "type": "module",
+  "module": "./dist/index.mjs",
+  "types": "./dist/types/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs.js"
+      "import": "./dist/index.mjs"
     },
     "./package.json": "./package.json"
   },
@@ -63,13 +62,12 @@
     "test:ci": "vitest run --coverage",
     "clean": "rimraf dist",
     "build:types": "tsc -p tsconfig.types.json",
-    "build:cjs": "node ./scripts/build-esbuild.cjs cjs",
-    "build:esm": "node ./scripts/build-esbuild.cjs esm",
-    "build": "npm run clean && npm run build:types && npm run build:esm && npm run build:cjs",
+    "build:esm": "node ./scripts/build-esbuild.ts",
+    "build": "npm run clean && npm run build:types && npm run build:esm",
     "lint": "eslint --fix --fix-type problem,suggestion,layout",
     "prepare": "npm run lint && npm run build && npm run docs:api",
     "docs:api": "typedoc --plugin typedoc-plugin-markdown --out docs/api src/index.ts --readme none --excludePrivate --excludeProtected --excludeNotDocumented --hideGenerator --sourceLinkTemplate \"https://github.com/Skadro/Henkan/blob/{gitRevision}/{path}#L{line}\" --gitRevision main",
-    "update:pkgs": "node ./scripts/update-packages.cjs"
+    "update:pkgs": "node ./scripts/update-packages.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

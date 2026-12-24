@@ -2,7 +2,7 @@ import { gunzip as _gunzip, InputType, ZlibOptions } from "zlib";
 import { promisify } from "util";
 import type { TestProject } from "vitest/node";
 import { unzipSync, UnzipFileInfo, Unzipped } from "fflate";
-import { Grammar, Kana, Radical } from "../src/types";
+import { Grammar, Kana, Radical } from "../src/types.ts";
 
 const gunzip: (
   buffer: InputType,

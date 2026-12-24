@@ -1,6 +1,6 @@
 import { describe, it, expect, inject } from "vitest";
-import { Grammar } from "../src/types";
-import { generateAnkiNote, generateAnkiNotesFile } from "../src/utils";
+import { Grammar } from "../src/types.ts";
+import { generateAnkiNote, generateAnkiNotesFile } from "../src/utils.ts";
 
 describe("grammar note generation", () => {
   it("note generation", () => {
