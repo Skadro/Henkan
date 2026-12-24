@@ -66,8 +66,7 @@
     "build": "npm run clean && npm run build:types && npm run build:esm",
     "lint": "eslint --fix --fix-type problem,suggestion,layout",
     "prepare": "npm run lint && npm run build && npm run docs:api",
-    "docs:api": "typedoc --plugin typedoc-plugin-markdown --out docs/api src/index.ts --readme none --excludePrivate --excludeProtected --excludeNotDocumented --hideGenerator --sourceLinkTemplate \"https://github.com/Skadro/Henkan/blob/{gitRevision}/{path}#L{line}\" --gitRevision main",
-    "update:pkgs": "node ./scripts/update-packages.ts"
+    "docs:api": "typedoc --plugin typedoc-plugin-markdown --out docs/api src/index.ts --readme none --excludePrivate --excludeProtected --excludeNotDocumented --hideGenerator --sourceLinkTemplate \"https://github.com/Skadro/Henkan/blob/{gitRevision}/{path}#L{line}\" --gitRevision main"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
