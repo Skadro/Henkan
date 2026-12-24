@@ -8,7 +8,7 @@
 
 > **getName**(`searchedName`, `dict?`, `kanjiDic?`, `examples?`, `noteTypeName?`, `deckPath?`): [`Name`](../interfaces/Name.md) \| `undefined`
 
-Defined in: [utils.ts:2821](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L2821)
+Defined in: [utils.ts:2829](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L2829)
 
 Transforms a converted `JMnedict` entry into a more readable format, by providing either its JMnedict entry ID or the [DictName](../interfaces/DictName.md) object directly.
 

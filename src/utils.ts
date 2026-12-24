@@ -56,8 +56,16 @@ import {
   WordIDEntryMap,
 } from "./types.ts";
 
-const Kuroshiro: any = require("kuroshiro");
-const KuromojiAnalyzer: any = require("kuroshiro-analyzer-kuromoji");
+import { createRequire } from "node:module";
+
+const cjsRequire: NodeJS.Require = createRequire(import.meta.url);
+
+const kuroshiroMod: any = cjsRequire("kuroshiro");
+const kuromojiAnalyzerMod: any = cjsRequire("kuroshiro-analyzer-kuromoji");
+
+const Kuroshiro: any = kuroshiroMod.default ?? kuroshiroMod;
+const KuromojiAnalyzer: any =
+  kuromojiAnalyzerMod.default ?? kuromojiAnalyzerMod;
 
 /**
  * Capitalizes a string.

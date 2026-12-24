@@ -8,7 +8,7 @@
 
 > **convertJawiktionarySync**(`buffer`): [`JaWiktionaryEntry`](../interfaces/JaWiktionaryEntry.md)[]
 
-Defined in: [utils.ts:1313](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1313)
+Defined in: [utils.ts:1321](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1321)
 
 Converts and filters a `ja.wiktionary.org` JSONL dump (sync)
 

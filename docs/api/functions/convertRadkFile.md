@@ -8,7 +8,7 @@
 
 > **convertRadkFile**(`radkBuffer`, `kanjiDic`): [`DictRadical`](../interfaces/DictRadical.md)[]
 
-Defined in: [utils.ts:876](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L876)
+Defined in: [utils.ts:884](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L884)
 
 Converts a `radkfile2` file (EUC-JP encoded) into an array of [DictRadical](../interfaces/DictRadical.md) objects.
 

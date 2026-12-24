@@ -8,7 +8,7 @@
 
 > **generateAnkiNote**(`entry`, `customData?`, `additionalTags?`): `string`[]
 
-Defined in: [utils.ts:3172](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L3172)
+Defined in: [utils.ts:3180](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L3180)
 
 Generates an array where each field holds an entry’s info wrapped in HTML tags.
 

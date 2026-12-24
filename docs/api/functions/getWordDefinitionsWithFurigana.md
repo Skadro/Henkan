@@ -8,7 +8,7 @@
 
 > **getWordDefinitionsWithFurigana**(`entryList`, `jmDict`): `Promise`\<[`WordDefinitionPair`](../interfaces/WordDefinitionPair.md)[]\>
 
-Defined in: [utils.ts:1985](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1985)
+Defined in: [utils.ts:1993](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1993)
 
 Pairs Japanese definitions with JMdict word entries (with furigana)
 

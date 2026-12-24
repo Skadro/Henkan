@@ -8,7 +8,7 @@
 
 > **convertJMdict**(`xmlString`, `examples?`): [`DictWord`](../interfaces/DictWord.md)[]
 
-Defined in: [utils.ts:289](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L289)
+Defined in: [utils.ts:297](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L297)
 
 Converts a JMdict `JMdict_e` file into an array of [DictWord](../interfaces/DictWord.md) objects.
 

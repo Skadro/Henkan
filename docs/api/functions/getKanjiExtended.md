@@ -8,7 +8,7 @@
 
 > **getKanjiExtended**(`info`, `kanji`, `dict?`, `useWords?`, `jmDict?`, `svgList?`, `noteTypeName?`, `deckPath?`, `sourceURL?`): [`Kanji`](../interfaces/Kanji.md) \| `undefined`
 
-Defined in: [utils.ts:2257](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L2257)
+Defined in: [utils.ts:2265](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L2265)
 
 Same as [getKanji](getKanji.md), but with possible extra info.
 

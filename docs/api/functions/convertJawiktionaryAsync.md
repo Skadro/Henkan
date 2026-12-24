@@ -8,7 +8,7 @@
 
 > **convertJawiktionaryAsync**(`stream`): `Promise`\<[`JaWiktionaryEntry`](../interfaces/JaWiktionaryEntry.md)[]\>
 
-Defined in: [utils.ts:1340](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1340)
+Defined in: [utils.ts:1348](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1348)
 
 Converts and filters a `ja.wiktionary.org` JSONL dump (async)
 

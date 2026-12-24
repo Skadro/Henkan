@@ -8,7 +8,7 @@
 
 > **capitalizeString**(`value`): `string`
 
-Defined in: [utils.ts:67](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L67)
+Defined in: [utils.ts:75](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L75)
 
 Capitalizes a string.
 

@@ -8,7 +8,7 @@
 
 > **convertTanakaCorpusWithFurigana**(`tanakaString`): `Promise`\<[`TanakaExample`](../interfaces/TanakaExample.md)[]\>
 
-Defined in: [utils.ts:851](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L851)
+Defined in: [utils.ts:859](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L859)
 
 Converts a Tanaka Corpus `examples.utf` file into an array of [TanakaExample](../interfaces/TanakaExample.md) objects (with furigana).
 

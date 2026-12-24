@@ -8,7 +8,7 @@
 
 > **convertKanjiDic**(`xmlString`): [`DictKanji`](../interfaces/DictKanji.md)[]
 
-Defined in: [utils.ts:660](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L660)
+Defined in: [utils.ts:668](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L668)
 
 Converts a KANJIDIC `kanjidic2.xml` file into an array of [DictKanji](../interfaces/DictKanji.md) objects.
 

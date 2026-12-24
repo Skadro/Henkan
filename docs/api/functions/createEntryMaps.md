@@ -8,7 +8,7 @@
 
 > **createEntryMaps**(`jmDict?`, `jmNedict?`, `kanjiDic?`, `tanakaExamples?`, `wordDefinitionPairs?`, `svgList?`): [`EntryMaps`](../interfaces/EntryMaps.md)
 
-Defined in: [utils.ts:1021](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1021)
+Defined in: [utils.ts:1029](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L1029)
 
 Maps entry properties (IDs and kanji) with other entries.
 

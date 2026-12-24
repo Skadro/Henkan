@@ -8,7 +8,7 @@
 
 > **convertKradFile**(`kradBuffer`, `kanjiDic`, `katakanaList`): [`DictKanjiWithRadicals`](../interfaces/DictKanjiWithRadicals.md)[]
 
-Defined in: [utils.ts:937](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L937)
+Defined in: [utils.ts:945](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L945)
 
 Converts a `kradfile2` file (EUC-JP encoded) into an array of [DictKanjiWithRadicals](../interfaces/DictKanjiWithRadicals.md) objects.
 
