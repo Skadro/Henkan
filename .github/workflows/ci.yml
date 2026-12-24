@@ -33,7 +33,7 @@ jobs:
         run: npm ci
 
       - name: Install matching Node types
-        run: npm run update:pkgs -- ${{ matrix.node-version }}
+        run: npm install --save-dev @types/node@^${{ matrix.node-version }}
 
       - name: Build
         run: npm run build
