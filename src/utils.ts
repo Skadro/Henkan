@@ -138,15 +138,15 @@ export function hiraganaToKatakana(input: string): string {
 
   for (const ch of decomposed.split("")) {
     const cp: number = ch.codePointAt(0)!;
+    const isLetter: boolean = cp >= 0x3041 && cp <= 0x3096;
+    const isIterationMark: boolean = cp === 0x309d || cp === 0x309e;
 
-    if (cp === 0x3099 || cp === 0x309a) {
+    if (!isLetter && !isIterationMark) {
       output.push(ch);
       continue;
     }
 
-    if (cp >= 0x3040 && cp <= 0x309f)
-      output.push(String.fromCodePoint(cp + 0x60));
-    else output.push(ch);
+    output.push(String.fromCodePoint(cp + 0x60));
   }
 
   return output.join("").normalize("NFC");
@@ -163,15 +163,15 @@ export function katakanaToHiragana(input: string): string {
 
   for (const ch of decomposed.split("")) {
     const cp: number = ch.codePointAt(0)!;
+    const isLetter: boolean = cp >= 0x30a1 && cp <= 0x30f6;
+    const isIterationMark: boolean = cp === 0x30fd || cp === 0x30fe;
 
-    if (cp === 0x3099 || cp === 0x309a) {
+    if (!isLetter && !isIterationMark) {
       output.push(ch);
       continue;
     }
 
-    if (cp >= 0x30a0 && cp <= 0x30ff)
-      output.push(String.fromCodePoint(cp - 0x60));
-    else output.push(ch);
+    output.push(String.fromCodePoint(cp - 0x60));
   }
 
   return output.join("").normalize("NFC");

@@ -1,6 +1,23 @@
 import { describe, it, expect, inject } from "vitest";
 import { Kana } from "../src/types.ts";
-import { generateAnkiNote, generateAnkiNotesFile } from "../src/utils.ts";
+import {
+  generateAnkiNote,
+  generateAnkiNotesFile,
+  hiraganaToKatakana,
+  katakanaToHiragana,
+} from "../src/utils.ts";
+
+describe("kana conversion", () => {
+  it("keeps long vowel marks and middle dots", () => {
+    expect(katakanaToHiragana("コーヒー")).toBe("こーひー");
+    expect(katakanaToHiragana("カフェ・オレ")).toBe("かふぇ・おれ");
+  });
+
+  it("converts voiced kana and iteration marks in both directions", () => {
+    expect(hiraganaToKatakana("か\u3099ぱゝゞ゛゜ゟ")).toBe("ガパヽヾ゛゜ゟ");
+    expect(katakanaToHiragana("ガパヽヾ゠ヿ")).toBe("がぱゝゞ゠ヿ");
+  });
+});
 
 describe("kana note generation", () => {
   it("note generation", () => {
