@@ -1,7 +1,7 @@
 /**
- * JLPT levels
+ * JLPT level string
  */
-export type JLPT = `N${number}`;
+export type JLPTLevel = `N${number}`;
 
 /**
  * Japanese parts of speech (from the `pos_title` field of `ja.wiktionary.org` pages)
@@ -300,7 +300,7 @@ export interface DictKanjiMisc {
   /**
    * The {@link https://en.wikipedia.org/wiki/Japanese-Language_Proficiency_Test#Previous_format_(1984%E2%80%932009) | pre-2010 JLPT} level
    */
-  jlpt?: JLPT | undefined;
+  jlpt?: JLPTLevel | undefined;
 }
 
 /**
@@ -821,7 +821,7 @@ export interface Kanji extends ResultEntry<"kanji"> {
   /**
    * @see {@link DictKanjiMisc.jlpt}
    */
-  jlpt?: JLPT | undefined;
+  jlpt?: JLPTLevel | undefined;
   /**
    * Whether or not the kanji is a kokuji
    */
@@ -997,20 +997,6 @@ export interface Kana extends ResultEntry<"kana"> {
 }
 
 /**
- * Grammar point meaning
- */
-export interface GrammarMeaning {
-  /**
-   * The meaning of the grammar point
-   */
-  meaning: string;
-  /**
-   * An example phrase using the grammar point
-   */
-  example?: string | undefined;
-}
-
-/**
  * Grammar point information
  */
 export interface Grammar extends ResultEntry<"grammar"> {
@@ -1021,31 +1007,23 @@ export interface Grammar extends ResultEntry<"grammar"> {
   /**
    * The English meaning/translation of the grammar point
    */
-  meaning: GrammarMeaning;
-  /**
-   * The readings of the grammar point
-   */
-  readings?: Reading[] | undefined;
+  meaning: string;
   /**
    * Ways in which the grammar point is used in Japanese
    */
-  usages?: string[] | undefined;
+  usage: string;
   /**
-   * Example phrase using the grammar point
+   * Example phrases using the grammar point
    */
-  phrases?: Phrase[] | undefined;
+  phrases: Phrase[];
+  /**
+   * Additional notes regarding the grammar point
+   */
+  notes?: string | undefined;
   /**
    * The {@link https://en.wikipedia.org/wiki/Japanese-Language_Proficiency_Test#Test_format | post-2010 JLPT} level
    */
-  jlpt?: JLPT | undefined;
-  /**
-   * The source from which data for this grammar point has been extracted
-   */
-  source?: string | undefined;
-  /**
-   * The filename of an audio file for the grammar point
-   */
-  audio?: string | undefined;
+  jlpt?: JLPTLevel | undefined;
 }
 
 /**

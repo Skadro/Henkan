@@ -26,7 +26,6 @@ export type DictNames =
   | "grammar_n3.json"
   | "grammar_n2.json"
   | "grammar_n1.json"
-  | "grammar_additional.json"
   | "raw-wiktextract-data"
   | "svg_list";
 export type DictTypes =
@@ -85,10 +84,6 @@ const dictURLs: Map<DictNames, string> = new Map<DictNames, string>([
     "https://raw.githubusercontent.com/Skadro/Full-Japanese-Study-Deck/refs/heads/main/results/grammar/json/grammar_n1.json",
   ],
   [
-    "grammar_additional.json",
-    "https://raw.githubusercontent.com/Skadro/Full-Japanese-Study-Deck/refs/heads/main/results/grammar/json/grammar_additional.json",
-  ],
-  [
     "raw-wiktextract-data",
     "https://kaikki.org/jawiktionary/raw-wiktextract-data.jsonl",
   ],
@@ -116,7 +111,6 @@ declare module "vitest" {
     "grammar_n3.json": readonly Grammar[];
     "grammar_n2.json": readonly Grammar[];
     "grammar_n1.json": readonly Grammar[];
-    "grammar_additional.json": readonly Grammar[];
     "raw-wiktextract-data": Buffer<ArrayBuffer>;
     svg_list: readonly string[];
   }

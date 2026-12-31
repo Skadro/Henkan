@@ -3695,41 +3695,24 @@ export function generateAnkiNote(
   if (isGrammar(entry))
     fields.push(
       `${customData !== undefined ? `<div id="custom-data" style="display: none" data-custom="${customData}"></div>` : ""}${createEntry(`<span class="grammar grammar-point">${entry.point}</span>`)}`,
-      entry.readings !== undefined
-        ? entry.readings
-            .map((readingEntry: Reading) =>
-              createEntry(
-                `<span class="grammar grammar-reading">${readingEntry.reading}</span>`,
-              ),
-            )
-            .join("")
-        : '<span class="grammar grammar-reading" id="no-readings">(no additional readings)</span>',
       createEntry(
-        `<span class="grammar grammar-meaning">${entry.meaning.meaning}${entry.meaning.example !== undefined && entry.meaning.example.length > 0 ? `<br><span class="grammar grammar-meaning-example">${entry.meaning.example}</span>` : ""}</span>`,
+        `<span class="grammar grammar-meaning">${entry.meaning}</span>`,
       ),
-      entry.usages !== undefined
-        ? entry.usages
-            .map((usage: string) =>
-              createEntry(
-                `<span class="grammar grammar-usage">${usage}</span>`,
-              ),
-            )
-            .join("")
-        : '<span class="grammar grammar-usage" id="no-usages">(no usages)</span>',
-      entry.phrases !== undefined
-        ? entry.phrases
-            .map((phraseEntry: Phrase) =>
-              createEntry(
-                `<span class="grammar grammar-phrase"><span class="grammar grammar-phrase-original">${phraseEntry.originalPhrase}</span><span class="grammar grammar-phrase-furigana">${phraseEntry.phrase}</span></span>`,
-                [phraseEntry.translation],
-                true,
-              ),
-            )
-            .join("")
-        : '<span class="grammar grammar-phrase" id="no-phrases">(no phrases)</span>',
-      entry.source !== undefined
-        ? `<span class="grammar grammar-source"><a href="${entry.source}" target="_blank">Source</a></span>`
-        : '<span class="grammar grammar-source" id="no-source">(no source)</span>',
+      createEntry(`<span class="grammar grammar-usage">${entry.usage}</span>`),
+      entry.notes !== undefined
+        ? createEntry(
+            `<span class="grammar grammar-notes">${entry.notes}</span>`,
+          )
+        : '<span class="grammar grammar-notes" id="no-notes">(no additional notes)</span>',
+      entry.phrases
+        .map((phraseEntry: Phrase) =>
+          createEntry(
+            `<span class="grammar grammar-phrase"><span class="grammar grammar-phrase-original">${phraseEntry.originalPhrase}</span>${phraseEntry.originalPhrase !== phraseEntry.phrase ? `<span class="grammar grammar-phrase-furigana">${phraseEntry.phrase}</span>` : ""}</span>`,
+            [phraseEntry.translation],
+            true,
+          ),
+        )
+        .join(""),
     );
 
   if (

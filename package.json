@@ -1,6 +1,6 @@
 {
   "name": "henkan",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "description": "Converter & Simplifier for JMdict, JMnedict, KANJIDIC, KRADFILE2, RADKFILE2 and Tanaka Corpus",
   "keywords": [
     "fjsd",
@@ -70,24 +70,24 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
-    "@typescript-eslint/eslint-plugin": "^8.77.0",
-    "@typescript-eslint/parser": "^8.77.0",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
     "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
-    "eslint-plugin-jsdoc": "^65.9.3",
+    "eslint-plugin-jsdoc": "^65.12.1",
     "eslint-plugin-prettier": "^5.5.7",
     "prettier": "^3.10.3",
-    "rimraf": "^6.1.6",
+    "rimraf": "^6.1.7",
     "typedoc": "^0.28.20",
-    "typedoc-plugin-markdown": "^4.14.1",
+    "typedoc-plugin-markdown": "^4.14.2",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "fast-xml-parser": "^5.12.1",
+    "fast-xml-parser": "^5.12.2",
     "fflate": "^0.8.4",
-    "iconv-lite": "^0.7.3",
+    "iconv-lite": "^1.1.0",
     "kuroshiro": "^1.2.1",
     "kuroshiro-analyzer-kuromoji": "^1.1.0",
     "libxml2-wasm": "^0.7.2"

@@ -6,7 +6,7 @@
 
 # Interface: NoteHeaderKeys
 
-Defined in: [types.ts:1090](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1090)
+Defined in: [types.ts:1068](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1068)
 
 Anki note file headers keys
 
@@ -20,7 +20,7 @@ Anki note file headers keys
 
 > `readonly` **deck**: `` `${string}:` ``
 
-Defined in: [types.ts:1110](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1110)
+Defined in: [types.ts:1088](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1088)
 
 Deck name column header
 
@@ -30,7 +30,7 @@ Deck name column header
 
 > `readonly` **guid**: `` `${string}:` ``
 
-Defined in: [types.ts:1102](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1102)
+Defined in: [types.ts:1080](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1080)
 
 GUID column header
 
@@ -40,7 +40,7 @@ GUID column header
 
 > `readonly` **html**: `` `${string}:false` `` \| `` `${string}:true` ``
 
-Defined in: [types.ts:1098](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1098)
+Defined in: [types.ts:1076](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1076)
 
 HTML treatment
 
@@ -50,7 +50,7 @@ HTML treatment
 
 > `readonly` **notetype**: `` `${string}:` ``
 
-Defined in: [types.ts:1106](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1106)
+Defined in: [types.ts:1084](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1084)
 
 Note type column header
 
@@ -60,7 +60,7 @@ Note type column header
 
 > `readonly` **separator**: `` `${string}:${string}` ``
 
-Defined in: [types.ts:1094](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1094)
+Defined in: [types.ts:1072](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1072)
 
 Field separator
 
@@ -70,6 +70,6 @@ Field separator
 
 > `readonly` **tags**: `` `${string}:` ``
 
-Defined in: [types.ts:1114](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1114)
+Defined in: [types.ts:1092](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1092)
 
 Tags column header (*must be completed with a number after `:`*)

@@ -6,7 +6,7 @@
 
 # Interface: Grammar
 
-Defined in: [types.ts:1016](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1016)
+Defined in: [types.ts:1002](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1002)
 
 Grammar point information
 
@@ -15,16 +15,6 @@ Grammar point information
 - [`ResultEntry`](ResultEntry.md)\<`"grammar"`\>
 
 ## Properties
-
-### audio?
-
-> `optional` **audio?**: `string`
-
-Defined in: [types.ts:1048](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1048)
-
-The filename of an audio file for the grammar point
-
-***
 
 ### deckPath?
 
@@ -72,7 +62,7 @@ ID used for the Anki note ID
 
 > `optional` **jlpt?**: `` `N${number}` ``
 
-Defined in: [types.ts:1040](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1040)
+Defined in: [types.ts:1026](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1026)
 
 The [post-2010 JLPT](https://en.wikipedia.org/wiki/Japanese-Language_Proficiency_Test#Test_format) level
 
@@ -80,9 +70,9 @@ The [post-2010 JLPT](https://en.wikipedia.org/wiki/Japanese-Language_Proficiency
 
 ### meaning
 
-> **meaning**: [`GrammarMeaning`](GrammarMeaning.md)
+> **meaning**: `string`
 
-Defined in: [types.ts:1024](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1024)
+Defined in: [types.ts:1010](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1010)
 
 The English meaning/translation of the grammar point
 
@@ -102,6 +92,16 @@ ID used for the resulting Anki note
 
 ***
 
+### notes?
+
+> `optional` **notes?**: `string`
+
+Defined in: [types.ts:1022](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1022)
+
+Additional notes regarding the grammar point
+
+***
+
 ### noteTypeName?
 
 > `optional` **noteTypeName?**: `string`
@@ -116,13 +116,13 @@ Anki note type name
 
 ***
 
-### phrases?
+### phrases
 
-> `optional` **phrases?**: [`Phrase`](Phrase.md)[]
+> **phrases**: [`Phrase`](Phrase.md)[]
 
-Defined in: [types.ts:1036](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1036)
+Defined in: [types.ts:1018](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1018)
 
-Example phrase using the grammar point
+Example phrases using the grammar point
 
 ***
 
@@ -130,29 +130,9 @@ Example phrase using the grammar point
 
 > `readonly` **point**: `string`
 
-Defined in: [types.ts:1020](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1020)
+Defined in: [types.ts:1006](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1006)
 
 The most common form in which the grammar point written in
-
-***
-
-### readings?
-
-> `optional` **readings?**: [`Reading`](Reading.md)[]
-
-Defined in: [types.ts:1028](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1028)
-
-The readings of the grammar point
-
-***
-
-### source?
-
-> `optional` **source?**: `string`
-
-Defined in: [types.ts:1044](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1044)
-
-The source from which data for this grammar point has been extracted
 
 ***
 
@@ -170,10 +150,10 @@ Tags generated based on the entry's information
 
 ***
 
-### usages?
+### usage
 
-> `optional` **usages?**: `string`[]
+> **usage**: `string`
 
-Defined in: [types.ts:1032](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1032)
+Defined in: [types.ts:1014](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1014)
 
 Ways in which the grammar point is used in Japanese

@@ -8,7 +8,7 @@
 
 > **generateAnkiNotesFile**(`list`, `defaultNoteInfo?`, `customData?`, `additionalTags?`): `string`
 
-Defined in: [utils.ts:3756](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L3756)
+Defined in: [utils.ts:3739](https://github.com/Skadro/Henkan/blob/main/src/utils.ts#L3739)
 
 Generates an Anki notes file with each entry’s info organized into fields, either in HTML or plain text.
 

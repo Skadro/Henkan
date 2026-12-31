@@ -10,7 +10,6 @@ describe("grammar note generation", () => {
       ...inject("grammar_n3.json"),
       ...inject("grammar_n2.json"),
       ...inject("grammar_n1.json"),
-      ...inject("grammar_additional.json"),
     ];
 
     const randomIndex: number = Math.floor(
@@ -20,12 +19,9 @@ describe("grammar note generation", () => {
     for (let i: number = 0; i < grammarPoints.length; i++) {
       const point: Grammar = grammarPoints[i]!;
 
-      if (i === randomIndex) {
-        point.source = undefined;
-        point.tags = undefined;
-      }
+      if (i === randomIndex) point.tags = undefined;
 
-      expect(generateAnkiNote(point).length).toBe(i === randomIndex ? 6 : 7);
+      expect(generateAnkiNote(point).length).toBe(i === randomIndex ? 5 : 6);
     }
 
     expect(

@@ -6,7 +6,7 @@
 
 # Interface: UsefulRegExps
 
-Defined in: [types.ts:1120](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1120)
+Defined in: [types.ts:1098](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1098)
 
 Some useful regular expressions
 
@@ -16,7 +16,7 @@ Some useful regular expressions
 
 > `readonly` **hiragana**: `RegExp`
 
-Defined in: [types.ts:1124](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1124)
+Defined in: [types.ts:1102](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1102)
 
 Matches any *hiragana* character(s)
 
@@ -26,7 +26,7 @@ Matches any *hiragana* character(s)
 
 > `readonly` **kanji**: `RegExp`
 
-Defined in: [types.ts:1132](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1132)
+Defined in: [types.ts:1110](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1110)
 
 Matches any *kanji* character(s)
 
@@ -36,7 +36,7 @@ Matches any *kanji* character(s)
 
 > `readonly` **katakana**: `RegExp`
 
-Defined in: [types.ts:1128](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1128)
+Defined in: [types.ts:1106](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1106)
 
 Matches any *katakana* character(s)
 
@@ -46,7 +46,7 @@ Matches any *katakana* character(s)
 
 > `readonly` **regExChars**: `RegExp`
 
-Defined in: [types.ts:1136](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1136)
+Defined in: [types.ts:1114](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1114)
 
 Matches any character that is part of the regex syntax
 
@@ -56,7 +56,7 @@ Matches any character that is part of the regex syntax
 
 > `readonly` **tanakaID**: `RegExp`
 
-Defined in: [types.ts:1140](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1140)
+Defined in: [types.ts:1118](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1118)
 
 Matches the `#ID=` part in a Tanaka Corpus `examples.utf` file
 
@@ -66,7 +66,7 @@ Matches the `#ID=` part in a Tanaka Corpus `examples.utf` file
 
 > `readonly` **tanakaPart**: `RegExp`
 
-Defined in: [types.ts:1144](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1144)
+Defined in: [types.ts:1122](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1122)
 
 Matches and splits a part found in the `B` section of a Tanaka Corpus `examples.utf` file
 
@@ -76,6 +76,6 @@ Matches and splits a part found in the `B` section of a Tanaka Corpus `examples.
 
 > `readonly` **tanakaReferenceID**: `RegExp`
 
-Defined in: [types.ts:1148](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1148)
+Defined in: [types.ts:1126](https://github.com/Skadro/Henkan/blob/main/src/types.ts#L1126)
 
 Matches the reference ID element of a Tanaka example part
